@@ -6,7 +6,7 @@ const map = new maplibregl.Map({
     style: 'https://tiles.openfreemap.org/styles/liberty',
     // Symmetrically calculated center matching your custom KML geometry bounds
     center: [9.2123, 45.4824], 
-    zoom: 3.0,                
+    zoom: 13.0,                
     minZoom: 13.0,             
     maxZoom: 13.0,             
     
