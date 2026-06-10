@@ -7,7 +7,7 @@ const map = new maplibregl.Map({
     // Symmetrically calculated center matching your custom KML geometry bounds
     center: [9.2123, 45.4824], 
     zoom: 3.0,                
-    minZoom: 3.0,             
+    minZoom: 13.0,             
     maxZoom: 13.0,             
     
     // EXPERIMENTAL CONTROLS: FIXED VIEWPORT MATRIX
