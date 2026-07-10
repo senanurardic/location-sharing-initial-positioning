@@ -1,14 +1,14 @@
 // ============================
-// CALIBRATED MAP CONFIGURATION (ZOOM 16.0)
+// CALIBRATED MAP CONFIGURATION (ZOOM 13.9)
 // ============================
 const map = new maplibregl.Map({
     container: 'map',
     style: 'https://tiles.openfreemap.org/styles/liberty',
     // Symmetrically calculated center matching your custom KML geometry bounds
     center: [9.2123, 45.4824], 
-    zoom: 13.0,                
-    minZoom: 13.0,             
-    maxZoom: 13.0,             
+    zoom: 13.9,                
+    minZoom: 13.9,             
+    maxZoom: 13.9,             
     
     // EXPERIMENTAL CONTROLS: FIXED VIEWPORT MATRIX
     dragPan: false,            
