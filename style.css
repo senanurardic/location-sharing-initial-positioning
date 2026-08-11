@@ -5,11 +5,131 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
     overflow: hidden;
     background-color: #e5e7eb;
 }
 
+/* ===== AÇIK YEŞİL AKIŞ EKRANI STİLLERİ ===== */
+#experiment-flow-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #e2f7c4;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.flow-step.hidden {
+    display: none !important;
+}
+
+.flow-text {
+    font-size: 26px;
+    color: #111827;
+    font-weight: 600;
+    margin-top: 25px;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+}
+
+.flow-step p.paragraph-indent {
+    margin-top: 15px;
+    text-indent: 40px;
+    max-width: 600px;
+}
+
+.spinner {
+    width: 70px;
+    height: 70px;
+    border: 6px solid rgba(17, 24, 39, 0.1);
+    border-top: 6px solid #111827;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.success-checkmark {
+    font-size: 70px;
+    color: #15803d;
+    line-height: 1;
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+.instruction {
+    font-size: 24px;
+    color: #111827;
+    margin-bottom: 30px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.5px;
+}
+
+#nickname-input {
+    width: 100%;
+    max-width: 350px;
+    padding: 16px 20px;
+    font-size: 20px;
+    border: 3px solid #111827;
+    border-radius: 12px;
+    outline: none;
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 500;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.input-note {
+    font-size: 14px;
+    font-weight: normal;
+    color: #4b5563;
+    margin-top: -10px;
+    margin-bottom: 25px;
+    max-width: 450px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#submit-btn {
+    background: #111827;
+    color: white;
+    border: none;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s, transform 0.1s;
+}
+
+/* MAP APP STİLLERİ */
 #header {
     height: 50px;
     background: #111827;
@@ -19,7 +139,6 @@ body {
     padding-left: 15px;
     font-weight: bold;
     font-size: 14px;
-    letter-spacing: 0.5px;
     text-transform: lowercase;
 }
 
@@ -32,89 +151,56 @@ body {
     flex: 1;
     width: 100%;
     height: 100%;
-    background-color: #cff0a3; 
+    background-color: #cff0a3;
 }
 
-/* ===== ENGINE RENDERING BENCHMARKS ===== */
+/* ===== MARKER GEOMETRY =====
+   Recalibrated for zoom 18 (0.458 m/pixel). At the meeting point the two agent
+   dots are 18 m apart, i.e. 39 px centre-to-centre: 32 px dots leave a visible
+   7 px gap, so the joined agents read as two people standing together rather
+   than merging into a single blob. At the previous 40 px they would overlap. */
+
 .marker-cluster {
     display: flex;
-    flex-direction: row; 
     justify-content: center;
     align-items: center;
-    pointer-events: none;
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
 }
 
 .agent-node {
     display: flex;
     flex-direction: column;
     align-items: center;
-    pointer-events: auto;
 }
 
-/* ===== GREY RE-CALIBRATED TARGET DOTS (+20% SIZE) ===== */
-.experimental-grey-letter-dot {
-    width: 40px;  
-    height: 40px; 
-    background-color: #91a3ce; 
-    border: 2px solid #ffffff;  
-    border-radius: 50%;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-    transform: translate3d(0, 0, 0);
-    
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 24px;
+.agent-label {
+    margin-top: 6px;
+    background-color: rgba(17, 24, 39, 0.85);
+    color: #ffffff;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 12px;
     font-weight: bold;
-    color: #ffffff; 
+    white-space: nowrap;
+    z-index: 3;
 }
 
-/* ===== BLUE MAIN CHARACTER DESIGN LAYER ===== */
+.experimental-grey-letter-dot {
+    width: 32px; height: 32px; background-color: #91a3ce; border: 2px solid #ffffff; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center; font-size: 18px; font-weight: bold; color: #ffffff;
+}
+
 .google-maps-dot-container {
-    position: relative;
-    width: 66px;   
-    height: 36px;  
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    position: relative; width: 56px; height: 32px; display: flex; justify-content: center; align-items: center;
 }
 
 .google-maps-core {
-    width: 23px;  
-    height: 23px; 
-    background-color: #1a73e8; 
-    border: 2px solid #ffffff;
-    border-radius: 50%;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-    position: absolute;
-    z-index: 2;
+    width: 20px; height: 20px; background-color: #1a73e8; border: 2px solid #ffffff; border-radius: 50%; position: absolute; z-index: 2;
 }
 
 .google-maps-pulse {
-    width: 58px;   
-    height: 58px;  
-    background-color: rgba(26, 115, 232, 0.25);
-    border-radius: 50%;
-    position: absolute;
-    z-index: 1;
-    transform: scale(0.35);
-    animation: googleMapsBreath 2.2s ease-in-out infinite;
-    will-change: transform, opacity;
+    width: 50px; height: 50px; background-color: rgba(26, 115, 232, 0.25); border-radius: 50%; position: absolute; z-index: 1; animation: googleMapsBreath 2.2s ease-in-out infinite;
 }
 
-@keyframes googleMapsBreath {
-    0% {
-        transform: scale(0.35);
-        opacity: 0.1;
-    }
-    50% {
-        transform: scale(1.0);
-        opacity: 0.8;
-    }
-    100% {
-        transform: scale(0.35);
-        opacity: 0.1;
-    }
-}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes googleMapsBreath { 0% { transform: scale(0.35); opacity: 0.1; } 50% { transform: scale(1.0); opacity: 0.8; } 100% { transform: scale(0.35); opacity: 0.1; } }
